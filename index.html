@@ -1,18 +1,105 @@
 <!doctype html>
-<html lang="ary"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffe5ef"><title>Habooshti ♡</title>
+<html lang="ary" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe7f0"><title>Habooshti ♡</title>
 <style>
-:root{--pink:#f5a6c4;--deep:#c94f80;--ink:#70445a}*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:linear-gradient(145deg,#ffeaf2,#ffd6e6 55%,#fff0f6);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:grid;place-items:center;padding:22px}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff9 1.4px,transparent 1.5px);background-size:35px 35px}.float{position:fixed;bottom:-40px;animation:rise linear infinite;opacity:.65;pointer-events:none}@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}.card{position:relative;width:min(100%,460px);padding:38px 25px 30px;text-align:center;background:#fffafde8;border:1px solid #fff;box-shadow:0 22px 70px #bd66852b;border-radius:32px;backdrop-filter:blur(10px)}.rose{font-size:42px;filter:drop-shadow(0 5px 7px #df8ba866)}h1{font-size:clamp(25px,6vw,32px);line-height:1.5;margin:12px 0;color:#a83e6b}p{font-size:18px;line-height:1.9;margin:12px 0 25px}.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}button{border:0;border-radius:999px;padding:14px 25px;font-size:17px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 7px 18px #d36e9630}button:active{transform:scale(.96)}.yes{background:#f5b2cc;color:#78334f}.no{background:#cf5c88;color:white}.next{background:#a9436e;color:#fff;min-width:150px}.small{font-size:13px;color:#b47a93;margin-top:23px}.heart{color:#e65c91}.hidden{display:none}
-</style></head><body><div id="decor"></div><main class="card"><div class="rose">🌷 💗 🌷</div>
-<section id="start"><h1>واش نتي مقلقة مني؟ 🥺</h1><p>جاوبيني بصراحة ا هبوشتي… 💕</p><div class="buttons"><button class="yes" onclick="answer('yes')">آه 😒</button><button class="no" onclick="answer('no')">لااا ❤️</button></div></section>
-<section id="apology" class="hidden"><div class="rose">🥺💐</div><h1>سمحي ليا ا هبوشتي</h1><p>وا سمحيليا ا هبوشتي والله مكنت قاصد نقلقك سمحيليا ا زوينة ديالي عافاك عافاك ❤️🥹</p><button class="next" onclick="nextStep('apology')">كملي ❤️</button></section>
-<section id="happy" class="hidden"><div class="rose">🥰🌸</div><h1>وااا الحمد لله ❤️</h1><p>فرحتيني بزاف! وحتى إلا ما كنتيش مقلقة، خاصني نقول ليك بلي نتي زوينة وعزيزة بزاف، ووجودك كيخلّي النهار أحلى 🌸</p><button class="next" onclick="nextStep('happy')">كملي 💗</button></section>
-<section id="final" class="hidden"><div class="rose">💐💗💐</div><h1>شكرا اكبيدة هاكي ها بوسة</h1><p style="font-size:48px;margin:8px">💋</p><p>نتي زوينة بزاف ❤️</p></section>
-<div class="small">صغيرة هاد المفاجأة… ولكن جاية من القلب <span class="heart">♥</span></div></main>
+:root{--pink:#f7b5cc;--rose:#d95d8b;--deep:#a83f6b;--ink:#75465b;--cream:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff0f5,#ffdce9 52%,#fff3f7);background-size:34px 34px,auto;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:grid;place-items:center;padding:24px 16px}
+body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid #fff9;border-radius:50%;width:70vw;height:70vw;max-width:620px;max-height:620px;z-index:0}
+body:after{width:90vw;height:90vw;max-width:800px;max-height:800px}
+#decor{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.float{position:absolute;bottom:-55px;animation:rise linear infinite;opacity:.65;filter:drop-shadow(0 4px 5px #d76a9230)}
+@keyframes rise{to{transform:translateY(-115svh) rotate(35deg);opacity:0}}
+.card{position:relative;z-index:2;width:min(100%,480px);padding:clamp(27px,7vw,42px) clamp(20px,6vw,32px) 27px;text-align:center;background:#fffafded;border:1px solid #fff;box-shadow:0 24px 80px #b54c762b, inset 0 0 35px #ffe8f0;border-radius:34px;backdrop-filter:blur(12px);animation:appear .7s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+.topline{font-size:12px;letter-spacing:3px;color:#c1849d;margin-bottom:12px}
+.rose{font-size:clamp(38px,10vw,52px);filter:drop-shadow(0 7px 9px #df8ba866);margin:2px 0 8px}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.65;margin:10px 0;color:var(--deep)}
+p{font-size:17px;line-height:2;margin:10px 0 24px}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:14px 25px;font-size:16px;font-weight:750;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 20px #d36e9630;font-family:inherit}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 25px #d36e9640}
+button:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,#e77da5,#c94f80);color:white}
+.soft{background:#fbe0ea;color:#91415f}
+.next{min-width:155px}
+.small{font-size:12px;color:#b47a93;margin-top:25px}
+.heart{color:#e65c91}
+.hidden{display:none!important}
+.envelope-wrap{height:170px;display:grid;place-items:center;margin:8px 0 16px}
+.envelope{position:relative;width:190px;height:122px;background:#f6b7ce;border-radius:9px;box-shadow:0 13px 25px #cf729044;cursor:pointer;animation:floaty 3s ease-in-out infinite}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9cbd9;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:9px 9px 0 0;transform-origin:top;transition:transform .7s;z-index:3}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#e99bb8 50%) left bottom/50% 100% no-repeat,linear-gradient(-35deg,transparent 49%,#e99bb8 50%) right bottom/50% 100% no-repeat;clip-path:polygon(0 100%,0 0,50% 55%,100% 0,100% 100%);border-radius:0 0 9px 9px}
+.seal{position:absolute;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);font-size:31px;transition:opacity .3s}
+.envelope.open:before{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+@keyframes floaty{50%{transform:translateY(-7px)}}
+.letter{background:linear-gradient(150deg,#fff7fa,#fff);border:1px dashed #e8a5bd;border-radius:22px;padding:19px 17px;margin:14px 0 22px;box-shadow:inset 0 0 25px #ffeaf1}
+.letter p{margin:0;font-size:18px}
+.sparkle{font-size:25px;letter-spacing:8px;margin:10px 0}
+.kiss{font-size:68px;display:inline-block;animation:kiss 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #dc71934d)}
+@keyframes kiss{to{transform:scale(1.16) rotate(-8deg)}}
+.final-title{font-family:Georgia,serif;font-style:italic}
+.footer-heart{margin-top:18px;font-size:18px;letter-spacing:7px;color:#e27ba0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div id="decor" aria-hidden="true"></div>
+<main class="card">
+<div class="topline">✦ UNE PETITE SURPRISE ✦</div>
+<section id="intro">
+<div class="rose">🌷 💗 🌷</div>
+<h1>عندي ليك مفاجأة صغيرة ا هبوشتي…</h1>
+<p>وجدت ليك هاد الركن الصغير، غير باش نرسم ليك ابتسامة ❤️</p>
+<button class="primary next" onclick="go('start','surprise_opened')">نكتاشفوها؟ 🥹</button>
+</section>
+<section id="start" class="hidden">
+<div class="rose">🌸 💞 🌸</div>
+<h1>واش نتي مقلقة مني؟ 🥺</h1>
+<p>جاوبيني بصراحة ا هبوشتي… 💕</p>
+<div class="buttons"><button class="soft" onclick="answer('yes')">آه 😒</button><button class="primary" onclick="answer('no')">لااا ❤️</button></div>
+</section>
+<section id="apology" class="hidden">
+<div class="rose">🥺💐</div><h1>سمحي ليا ا هبوشتي</h1>
+<p>وا سمحيليا ا هبوشتي والله مكنت قاصد نقلقك سمحيليا ا زوينة ديالي عافاك عافاك ❤️🥹</p>
+<button class="primary next" onclick="go('envelope','continue_after_apology')">باقي عندي ليك حاجة… 💌</button>
+</section>
+<section id="happy" class="hidden">
+<div class="rose">🥰🌸</div><h1>وااا الحمد لله ❤️</h1>
+<p>فرحتيني بزاف! وحتى إلا ما كنتيش مقلقة، خاصني نقول ليك بلي نتي زوينة وعزيزة بزاف، ووجودك كيخلّي النهار أحلى 🌸</p>
+<button class="primary next" onclick="go('envelope','continue_after_happy')">باقي عندي ليك حاجة… 💌</button>
+</section>
+<section id="envelope" class="hidden">
+<div class="rose">💌</div><h1>صندوق صغير فيه كلام من القلب</h1>
+<p>ضغطي على الظرف باش تحلي الرسالة ديالك…</p>
+<div class="envelope-wrap"><div class="envelope" id="envelopeArt" role="button" tabindex="0" aria-label="حلّي الظرف" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}"><span class="seal">❤️</span></div></div>
+<button class="soft" onclick="openLetter()">نحلّو الرسالة 💗</button>
+</section>
+<section id="letter" class="hidden">
+<div class="rose">🌹</div><h1>واحد الكلمة ليك…</h1>
+<div class="letter"><p>يمكن الكلمات ما كافياش باش نوصف ليك شحال نتي زوينة، ولكن بغيتك تعرفي بلي عندك بلاصة مميزة، وكنتمنا ديما نشوف ضحكتك وما نكونش سبب فزعافك. ❤️</p></div>
+<div class="sparkle">✨ 🌸 ✨</div>
+<button class="primary next" onclick="go('final','letter_read')">آخر مفاجأة… 🥹</button>
+</section>
+<section id="final" class="hidden">
+<div class="rose">💐💗💐</div><h1 class="final-title">شكرا اكبيدة هاكي ها بوسة</h1>
+<div class="kiss">💋</div><p>نتي زوينة بزاف ❤️</p>
+<div class="sparkle">🌷 ✨ 🌷</div>
+<p style="font-size:14px;margin-bottom:0">هاد المفاجأة صغيرة… ولكن جاية من القلب.</p>
+</section>
+<div class="small">صغيرة هاد المفاجأة… ولكن جاية من القلب <span class="heart">♥</span></div>
+<div class="footer-heart" aria-hidden="true">♡ ♥ ♡</div>
+</main>
 <script>
-const endpoint='https://xpfwezcpvoenthcnrkod.supabase.co/functions/v1/habooshti';let session=localStorage.getItem('hb_session');if(!session){session=crypto.randomUUID();localStorage.setItem('hb_session',session)}
-function log(event,answer){fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,event,answer,source:'website'})}).catch(()=>{});}
-function show(id){['start','apology','happy','final'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+const endpoint='https://xpfwezcpvoenthcnrkod.supabase.co/functions/v1/habooshti';
+let session=localStorage.getItem('hb_session');
+if(!session){session=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('hb_session',session)}
+function log(event,answer){fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,event,answer,source:'website',occurred_at:new Date().toISOString()})}).catch(()=>{});}
+function show(id){['intro','start','apology','happy','envelope','letter','final'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function go(id,event){log(event,'continue');show(id)}
 function answer(value){log('first_answer',value);show(value==='yes'?'apology':'happy')}
-function nextStep(from){log('continue_'+from,'continue');show('final');log('reached_final','yes')}
-for(let i=0;i<18;i++){let e=document.createElement('span');e.className='float';e.textContent=['♡','♥','🌸','✿'][i%4];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*15)+'s';e.style.fontSize=(15+Math.random()*20)+'px';document.getElementById('decor').appendChild(e)}log('opened','visit');
+function openLetter(){if(document.getElementById('letter').classList.contains('hidden')){document.getElementById('envelopeArt').classList.add('open');log('opened_secret_letter','yes');setTimeout(()=>show('letter'),650)}}
+for(let i=0;i<24;i++){let e=document.createElement('span');e.className='float';e.textContent=['♡','♥','🌸','✿','❀'][i%5];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(10+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.fontSize=(14+Math.random()*21)+'px';document.getElementById('decor').appendChild(e)}
+log('opened','visit');
 </script></body></html>
