@@ -39,6 +39,12 @@ button:active{transform:scale(.97)}
 .letter{background:linear-gradient(150deg,#fff7fa,#fff);border:1px dashed #e8a5bd;border-radius:22px;padding:19px 17px;margin:14px 0 22px;box-shadow:inset 0 0 25px #ffeaf1}
 .letter p{margin:0;font-size:18px}
 .sparkle{font-size:25px;letter-spacing:8px;margin:10px 0}
+.bloom-wrap{height:190px;display:grid;place-items:center;cursor:pointer}
+.bloom{position:relative;width:130px;height:130px;transform:scale(.8);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bloom i{position:absolute;left:48px;top:8px;width:36px;height:65px;border-radius:80% 15% 70% 20%;background:linear-gradient(145deg,#ff9fbd,#d94e83);transform-origin:50% 58px;transform:rotate(var(--r)) scale(.25);opacity:.45;transition:transform 1s,opacity 1s;box-shadow:inset -4px -5px 8px #a52d6033}
+.bloom i:nth-child(1){--r:0deg}.bloom i:nth-child(2){--r:60deg}.bloom i:nth-child(3){--r:120deg}.bloom i:nth-child(4){--r:180deg}.bloom i:nth-child(5){--r:240deg}.bloom i:nth-child(6){--r:300deg}
+.bloom b{position:absolute;left:53px;top:53px;width:25px;height:25px;border-radius:50%;background:#f8c95f;color:#fff;display:grid;place-items:center;font-size:13px;transform:scale(.2);transition:transform .8s .3s}
+.bloom.open{transform:scale(1.12);filter:drop-shadow(0 9px 12px #db71934d)}.bloom.open i{transform:rotate(var(--r)) scale(1);opacity:1}.bloom.open b{transform:scale(1)}
 .kiss{font-size:68px;display:inline-block;animation:kiss 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 8px 10px #dc71934d)}
 @keyframes kiss{to{transform:scale(1.16) rotate(-8deg)}}
 .final-title{font-family:Georgia,serif;font-style:italic}
@@ -47,40 +53,49 @@ button:active{transform:scale(.97)}
 </style></head>
 <body><div id="decor" aria-hidden="true"></div>
 <main class="card">
-<div class="topline">✦ UNE PETITE SURPRISE ✦</div>
+<div class="topline">✦ هدية صغيرة ليك ✦</div>
 <section id="intro">
 <div class="rose">🌷 💗 🌷</div>
-<h1>عندي ليك مفاجأة صغيرة ا هبوشتي…</h1>
-<p>وجدت ليك هاد الركن الصغير، غير باش نرسم ليك ابتسامة ❤️</p>
+<h1>وا هبوشتي، عندي ليك شي حاجة زوينة…</h1>
+<p>قلت ندير ليك هاد المفاجأة الصغيرة، ونتمنى تعجبك وتفرحك ❤️</p>
 <button class="primary next" onclick="go('start','surprise_opened')">نكتاشفوها؟ 🥹</button>
 </section>
 <section id="start" class="hidden">
 <div class="rose">🌸 💞 🌸</div>
-<h1>واش نتي مقلقة مني؟ 🥺</h1>
-<p>جاوبيني بصراحة ا هبوشتي… 💕</p>
+<h1>وا هبوشتي، واش باقي مقلقة مني؟ 🥺</h1>
+<p>قولي ليا بصراحة، راه رأيك كيهمني ❤️</p>
 <div class="buttons"><button class="soft" onclick="answer('yes')">آه 😒</button><button class="primary" onclick="answer('no')">لااا ❤️</button></div>
 </section>
 <section id="apology" class="hidden">
-<div class="rose">🥺💐</div><h1>سمحي ليا ا هبوشتي</h1>
-<p>وا سمحيليا ا هبوشتي والله مكنت قاصد نقلقك سمحيليا ا زوينة ديالي عافاك عافاك ❤️🥹</p>
+<div class="rose">🥺💐</div><h1>آه هبوشتي… ❤️</h1>
+<p>وا سمحي ليا آ هبوشتي، والله ما كان قصدي نضايقك. ما بغيتكش تبقاي فخاطرك مني… سمحي ليا آ زوينة ❤️🥹</p>
 <button class="primary next" onclick="go('envelope','continue_after_apology')">باقي عندي ليك حاجة… 💌</button>
 </section>
 <section id="happy" class="hidden">
 <div class="rose">🥰🌸</div><h1>وااا الحمد لله ❤️</h1>
-<p>فرحتيني بزاف! وحتى إلا ما كنتيش مقلقة، خاصني نقول ليك بلي نتي زوينة وعزيزة بزاف، ووجودك كيخلّي النهار أحلى 🌸</p>
+<p>وااا الحمد لله، ريّحتي ليا قلبي ❤️ غير بغيتك ديما ضاحكة وفرحانة، حيث ضحكتك كتزيد الدنيا زين 🌸</p>
 <button class="primary next" onclick="go('envelope','continue_after_happy')">باقي عندي ليك حاجة… 💌</button>
 </section>
 <section id="envelope" class="hidden">
-<div class="rose">💌</div><h1>صندوق صغير فيه كلام من القلب</h1>
-<p>ضغطي على الظرف باش تحلي الرسالة ديالك…</p>
+<div class="rose">💌</div><h1>خبيت ليك واحد الرسالة صغيرة 💌</h1>
+<p>حلّي الظرف، راه فيه كلام بغيت نقولو ليك ❤️</p>
 <div class="envelope-wrap"><div class="envelope" id="envelopeArt" role="button" tabindex="0" aria-label="حلّي الظرف" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}"><span class="seal">❤️</span></div></div>
 <button class="soft" onclick="openLetter()">نحلّو الرسالة 💗</button>
 </section>
 <section id="letter" class="hidden">
-<div class="rose">🌹</div><h1>واحد الكلمة ليك…</h1>
-<div class="letter"><p>يمكن الكلمات ما كافياش باش نوصف ليك شحال نتي زوينة، ولكن بغيتك تعرفي بلي عندك بلاصة مميزة، وكنتمنا ديما نشوف ضحكتك وما نكونش سبب فزعافك. ❤️</p></div>
+<div class="rose">🌹</div><h1>منّي ليك، بكل محبة ❤️</h1>
+<div class="letter"><p>بغيت غير نقول ليك بلي نتي إنسانة زوينة وعزيزة، وكنفرح ملي كنشوفك فرحانة. الله يخلي ليا ضحكتك ديما، وما يكون مني غير كل خير ❤️</p></div>
 <div class="sparkle">✨ 🌸 ✨</div>
-<button class="primary next" onclick="go('final','letter_read')">آخر مفاجأة… 🥹</button>
+<button class="primary next" onclick="go('flowerGift','letter_read')">باقي مفاجأة صغيرة 🌷</button>
+</section>
+<section id="flowerGift" class="hidden">
+<div class="rose">🌷</div><h1>هادي وردة غير على قبالك 🌹</h1>
+<p>ضغطي عليها وخليها تفتح ليك…</p>
+<div class="bloom-wrap" role="button" tabindex="0" aria-label="فتحي الوردة" onclick="bloom()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bloom()}">
+<div class="bloom" id="bloom"><i></i><i></i><i></i><i></i><i></i><i></i><b>♥</b></div>
+</div>
+<p id="bloomText" class="hidden">إلى قدرت هاد الوردة تفرحك غير شوية، راه دارت خدمتها… ❤️</p>
+<button id="flowerNext" class="primary next hidden" onclick="go('final','flower_opened')">دابا آخر حاجة 💋</button>
 </section>
 <section id="final" class="hidden">
 <div class="rose">💐💗💐</div><h1 class="final-title">شكرا اكبيدة هاكي ها بوسة</h1>
@@ -96,9 +111,10 @@ const endpoint='https://xpfwezcpvoenthcnrkod.supabase.co/functions/v1/habooshti'
 let session=localStorage.getItem('hb_session');
 if(!session){session=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('hb_session',session)}
 function log(event,answer){fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,event,answer,source:'website',occurred_at:new Date().toISOString()})}).catch(()=>{});}
-function show(id){['intro','start','apology','happy','envelope','letter','final'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){['intro','start','apology','happy','envelope','letter','flowerGift','final'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function go(id,event){log(event,'continue');show(id)}
 function answer(value){log('first_answer',value);show(value==='yes'?'apology':'happy')}
+function bloom(){const b=document.getElementById('bloom');if(!b.classList.contains('open')){b.classList.add('open');log('flower_bloomed','yes');setTimeout(()=>{document.getElementById('bloomText').classList.remove('hidden');document.getElementById('flowerNext').classList.remove('hidden')},850)}}
 function openLetter(){if(document.getElementById('letter').classList.contains('hidden')){document.getElementById('envelopeArt').classList.add('open');log('opened_secret_letter','yes');setTimeout(()=>show('letter'),650)}}
 for(let i=0;i<24;i++){let e=document.createElement('span');e.className='float';e.textContent=['♡','♥','🌸','✿','❀'][i%5];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(10+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.fontSize=(14+Math.random()*21)+'px';document.getElementById('decor').appendChild(e)}
 log('opened','visit');
