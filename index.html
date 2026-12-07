@@ -46,7 +46,7 @@ button:active{transform:scale(.97)}
 <body><div id="decor" aria-hidden="true"></div>
 <main class="card">
 <div class="topline">✦ Habooshti · من القلب للقلب ✦</div>
-<div class="progress" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span></div>
+<div class="progress" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div>
 <section id="intro">
 <div class="rose">🌷 💗 🌷</div>
 <h1>رسالة من واحد كيغبر… ❤️</h1>
@@ -78,7 +78,21 @@ button:active{transform:scale(.97)}
 <div class="kiss">💋</div>
 <div class="sparkle">🌷 ✨ 🌷</div>
 <div class="buttons"><button class="primary" onclick="respond('yes')">نقدرو نتصالحو ❤️</button><button class="soft" onclick="respond('later')">باقي مقلقة شوية 🥺</button></div>
-<p id="response" class="small hidden" aria-live="polite"></p>
+
+</section>
+<section id="comfort" class="hidden">
+<div class="rose">🧸🌷💗</div>
+<div class="topline">مازال عندي كلام زوين نقولو ليك…</div>
+<h1>آ هبوشتي، تستاهلي غير الدلال ❤️</h1>
+<div class="letter"><p>عارف بلي كلمة سمحي ليا بوحدها ما كافياش، وما غاديش نطلب منك تنساي اللي وقع فدقيقة.<br>غير بغيتك تعرفي بلي راحة بالك وفرحتك مهمّين عندي. بغيت نتعلم نهضر معاك على غيرتي بهدوء، ونسمع ليك حتى أنا نفهمك مزيان.<br><br>وحتى إلا باقي مقلقة، راه ما نقصتي والو من عيني… نتي ديما هبوشتي الزوينة ديالي. 🥹❤️</p></div>
+<p>اختاري شنو بغيتي دابا، وأنا نسمع ليك بكل هدوء:</p>
+<div class="buttons">
+<button class="primary" onclick="comfort('listen')">بغيتك تسمع ليا ❤️</button>
+<button class="soft" onclick="comfort('pamper')">زيد دللني شوية 🧸</button>
+<button class="soft" onclick="comfort('time')">باقي خاصني الوقت 🌷</button>
+</div>
+<div id="comfortReply" class="letter hidden" aria-live="polite"><p></p></div>
+<div class="sparkle">🌸 💗 🌸</div>
 </section>
 <div class="small">مفاجأة صغيرة جاية من القلب <span class="heart">♥</span></div>
 <div class="footer-heart" aria-hidden="true">♡ ♥ ♡</div>
@@ -88,9 +102,10 @@ const endpoint='https://xpfwezcpvoenthcnrkod.supabase.co/functions/v1/habooshti'
 let session=localStorage.getItem('hb_session');
 if(!session){session=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('hb_session',session)}
 function log(event,answer){fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,event,answer,source:'website',occurred_at:new Date().toISOString()})}).catch(()=>{});}
-const pages=['intro','apology','feelings','heart','final'];
+const pages=['intro','apology','feelings','heart','final','comfort'];
 function go(n){log('opened_'+pages[n],pages[n]);pages.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(pages[n]).classList.remove('hidden');document.querySelectorAll('.progress span').forEach((dot,i)=>dot.classList.toggle('active',i<=n));window.scrollTo({top:0,behavior:'smooth'});}
-function respond(answer){log('reconciliation_response',answer);const out=document.getElementById('response');out.classList.remove('hidden');out.textContent=answer==='yes'?'فرحتيني آ هبوشتي ❤️ الله يخليك ليا، ونتفاهمو ديما بالهداوة.':'عندك الحق تاخدي وقتك، وأنا هنا ملي تبغي نهضرو. ❤️';}
+function respond(answer){log('reconciliation_response',answer);if(answer==='yes'){const out=document.getElementById('response');if(out){out.classList.remove('hidden');out.textContent='فرحتيني آ هبوشتي ❤️ الله يخليك ليا، ونتفاهمو ديما بالهداوة.';}}else{go(5);}}
+function comfort(choice){log('comfort_choice',choice);const box=document.getElementById('comfortReply');box.classList.remove('hidden');const p=box.querySelector('p');p.textContent=choice==='listen'?'أنا هنا نسمع ليك، بلا ما نقاطعك وبلا ما نحكم عليك. قولي ليا شنو حسّيتي وشنو ضايقك، حيث حتى نتي عندك الحق تعبّري على راسك. ❤️':choice==='pamper'?'آ زين الزينات، آ وردتي، آ أحلى هبوشتي… لو كان نقدر نصيفط ليك باقة ديال الورد مع حضن كبير راه درتها دابا. تستاهلي الحنان والدلال كاملين. 🌹🧸💗':'خدي وقتك آ هبوشتي، ما كاين حتى استعجال وما غاديش نضغط عليك. ملي تكوني مستعدة نهضرو، غادي نكون فرحان نسمع ليك. ❤️';}
 for(let i=0;i<26;i++){let e=document.createElement('span');e.className='float';e.textContent=['♡','♥','🌸','✿','❀'][i%5];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(11+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*18)+'s';e.style.fontSize=(14+Math.random()*21)+'px';document.getElementById('decor').appendChild(e)}
 log('opened','visit');
 </script></body></html>
